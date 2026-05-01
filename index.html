@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Live Sync</title>
+</head>
+<body>
+
+<h2>Type here:</h2>
+<input type="text" id="input" />
+
+<h2>Live Output:</h2>
+<p id="output"></p>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.0/firebase-app.js";
+import { getDatabase, ref, set, onValue } from "https://www.gstatic.com/firebasejs/10.7.0/firebase-database.js";
+
+// 🔥 YOUR CONFIG (updated)
+const firebaseConfig = {
+  apiKey: "AIzaSyC_zhUhIegCiiHWLVREevnOV0Kq8c2Cnlk",
+  authDomain: "realtime-sync-app-c3839.firebaseapp.com",
+  databaseURL: "https://realtime-sync-app-c3839-default-rtdb.firebaseio.com",
+  projectId: "realtime-sync-app-c3839",
+  storageBucket: "realtime-sync-app-c3839.firebasestorage.app",
+  messagingSenderId: "26848478986",
+  appId: "1:26848478986:web:e8eb69b158c96bf4835cf3"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getDatabase(app);
+
+const input = document.getElementById("input");
+const output = document.getElementById("output");
+
+// send data
+input.addEventListener("input", () => {
+  set(ref(db, "liveText"), input.value);
+});
+
+// receive data
+onValue(ref(db, "liveText"), (snapshot) => {
+  output.innerText = snapshot.val();
+});
+</script>
+
+</body>
+</html>
